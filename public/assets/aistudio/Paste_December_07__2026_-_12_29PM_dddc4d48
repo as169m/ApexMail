@@ -1,0 +1,1438 @@
+# Apex Mail – Unified Personal & Business Email Client
+
+## 1. Project objective
+
+Act as a Senior Android Application Architect, Kotlin Developer, UI/UX Designer, Email Protocol Specialist, Database Architect and Cybersecurity Engineer.
+
+Build a complete, production-ready native Android email management application named **Apex Mail**, allowing users to configure, access and manage multiple personal, professional and business email accounts within a single application.
+
+The application should combine the best features of Gmail, Microsoft Outlook, Thunderbird, Samsung Email and modern productivity-focused email clients.
+
+The application must be fast, secure, privacy-focused, offline-capable, scalable and suitable for publishing on the Google Play Store.
+
+Do not create only a UI prototype. Implement functional email connectivity, authentication, synchronization, local storage, email composition, sending, receiving and mailbox management.
+
+## 2. Technology stack
+
+Use the following technology stack:
+
+- Language: Kotlin
+- UI Framework: Jetpack Compose
+- Design System: Material Design 3
+- Architecture: Clean Architecture + MVVM
+- Dependency Injection: Hilt
+- Local Database: Room SQLite
+- Preferences: Jetpack DataStore
+- Secure Credentials: Android Keystore-backed encryption
+- Background Tasks: WorkManager
+- Asynchronous Operations: Kotlin Coroutines and Flow
+- Navigation: Jetpack Navigation Compose
+- Email Protocols: IMAP, SMTP and optional POP3
+- Email Libraries: Android-compatible Jakarta Mail implementation or another maintained email protocol library
+- API Communication: Retrofit and OkHttp
+- Authentication: OAuth 2.0, PKCE and provider-supported authentication
+- Image Loading: Coil
+- Pagination: Paging 3
+- Build System: Gradle Kotlin DSL
+- Testing: JUnit, MockK and Compose UI Testing
+- Minimum Android SDK: API 26
+- Target SDK: Latest stable Google Play-compatible version
+
+Use current, mutually compatible stable dependencies.
+
+The application should operate without requiring a proprietary backend for core email functionality. Introduce an optional backend only for features that genuinely require server-side processing.
+
+## 3. Supported email providers
+
+Provide built-in configuration and authentication support for:
+
+- Gmail
+- Google Workspace
+- Outlook
+- Hotmail
+- Microsoft 365
+- Microsoft Exchange Online through Microsoft Graph
+- Yahoo Mail
+- Zoho Mail
+- iCloud Mail
+- AOL Mail
+- Proton Mail where officially supported
+- Hostinger Email
+- cPanel Webmail
+- GoDaddy Email
+- Titan Email
+- Custom domain email accounts
+- Other IMAP/SMTP-compatible providers
+
+Do not assume that every provider supports standard username/password authentication.
+
+Implement provider-specific authentication requirements, OAuth consent, app passwords and organizational restrictions.
+
+For providers such as Proton Mail, clearly explain unsupported direct mobile IMAP access rather than implementing an insecure workaround.
+
+## 4. First launch and onboarding
+
+Create a modern onboarding experience with:
+
+- Application introduction
+- Privacy and security information
+- Add first email account
+- Select email provider
+- Automatic account configuration
+- Manual configuration
+- Optional biometric application lock
+- Notification permission
+- Synchronization preferences
+- Theme selection
+
+Do not require users to create a separate Apex Mail account to access their existing email accounts.
+
+Allow users to skip optional onboarding steps.
+
+## 5. Multiple email account management
+
+Allow users to add unlimited email accounts, subject to practical device resource limits.
+
+Each account should support:
+
+- Display name
+- Email address
+- Account nickname
+- Account profile picture
+- Personal or business classification
+- Custom account color
+- Incoming mail configuration
+- Outgoing mail configuration
+- Authentication method
+- Default signature
+- Reply-to address
+- Synchronization frequency
+- Notification preferences
+- Download preferences
+- Default sending account
+- Account enable/disable option
+
+Provide the following actions:
+
+- Add account
+- Edit account
+- Remove account
+- Temporarily disable account
+- Reauthenticate account
+- Test incoming connection
+- Test outgoing connection
+- Manually synchronize
+- Clear account cache
+- Reset synchronization
+- Change account color
+- Manage aliases and authorized sending identities
+
+Allow quick account switching through the profile avatar, navigation drawer or account selector.
+
+Removing an account should remove its local credentials and cached data without deleting emails from the remote server.
+
+## 6. Automatic and manual email configuration
+
+Implement automatic email configuration using:
+
+- Known provider configuration templates
+- Trusted autoconfiguration endpoints
+- Domain-based discovery
+- Supported autodiscover mechanisms
+- DNS SRV records where applicable
+
+Provide advanced manual configuration.
+
+### Incoming mail settings
+
+- Protocol: IMAP or POP3
+- Server hostname
+- Port
+- Username
+- Password or OAuth token
+- SSL/TLS
+- STARTTLS
+- Authentication method
+- Synchronization limit
+- Server connection timeout
+
+### Outgoing mail settings
+
+- SMTP server hostname
+- Port
+- Username
+- Password or OAuth token
+- SSL/TLS
+- STARTTLS
+- SMTP authentication
+- Use incoming account credentials
+- Custom sender identity
+
+Common default ports:
+
+- IMAP SSL/TLS: 993
+- IMAP STARTTLS: 143
+- POP3 SSL/TLS: 995
+- SMTP SSL/TLS: 465
+- SMTP STARTTLS: 587
+
+Never silently downgrade encrypted connections to insecure connections.
+
+Validate incoming and outgoing server settings before saving the account.
+
+## 7. Unified inbox and dashboard
+
+Create a professional unified inbox that combines emails from all enabled accounts.
+
+Provide views for:
+
+- All inboxes
+- Personal accounts
+- Official accounts
+- Individual accounts
+- All unread emails
+- Starred emails
+- Important emails
+- Emails with attachments
+- Drafts
+- Sent emails
+- Outbox
+- Scheduled emails
+- Snoozed emails
+- Archived emails
+- Spam
+- Trash
+
+Display the following information for each email:
+
+- Sender name
+- Sender avatar
+- Email subject
+- Message preview
+- Received date and time
+- Account indicator
+- Unread indicator
+- Attachment indicator
+- Star indicator
+- Priority indicator
+- Conversation message count
+
+Provide pull-to-refresh, pagination, infinite scrolling, multi-selection and customizable swipe gestures.
+
+## 8. Email reading and conversation management
+
+Create a professional email detail screen supporting:
+
+- Plain-text emails
+- HTML emails
+- Multipart emails
+- Inline images
+- Email attachments
+- Expandable conversation threads
+- Sender and recipient information
+- CC and BCC where available
+- Full message headers
+- Sent and received timestamps
+- Message security information
+
+Provide actions to:
+
+- Reply
+- Reply all
+- Forward
+- Edit as new message
+- Resend as a new message
+- Mark as read
+- Mark as unread
+- Star or unstar
+- Mark as important
+- Archive
+- Move to folder
+- Copy to folder
+- Apply or remove labels
+- Report spam
+- Block sender locally
+- Snooze
+- Delete
+- Permanently delete
+- Print
+- Export as PDF
+- Export original email as EML
+- Share email content
+- Add sender to contacts
+- Create reminder from email
+- View original message source
+
+Support editing drafts and composing a new email from an existing message.
+
+Do not modify the original content of received or already-sent emails on the server.
+
+## 9. Compose email module
+
+Build a complete rich-text email composer.
+
+Include:
+
+- From account selector
+- Authorized sender identity selector
+- To recipients
+- CC recipients
+- BCC recipients
+- Subject
+- Message body
+- Contact autocomplete
+- Recent recipients
+- Multiple attachments
+- Inline images
+- Email signatures
+- Email templates
+- Draft autosave
+
+Rich-text formatting should support:
+
+- Bold
+- Italic
+- Underline
+- Strikethrough
+- Font size
+- Text color
+- Background highlighting
+- Ordered lists
+- Unordered lists
+- Alignment
+- Indentation
+- Hyperlinks
+- Quoted text
+- Clear formatting
+
+Additional features:
+
+- Plain-text mode
+- HTML composition
+- Undo and redo
+- Schedule send
+- Send later
+- Save as draft
+- Discard draft
+- Attachment reminder
+- Empty subject warning
+- Invalid recipient warning
+- Large attachment warning
+- External recipient warning for business accounts
+- Configurable delayed-send undo window
+- High-priority email header
+- Read receipt request where supported
+
+Support local drafts and synchronization with remote Drafts folders where available.
+
+Read receipts must be treated as optional requests, not guaranteed delivery or reading confirmations.
+
+## 10. Email folder and label management
+
+Implement complete mailbox management.
+
+Allow users to:
+
+- Create folders
+- Rename folders
+- Delete folders
+- Create nested folders
+- Move folders where supported
+- Subscribe and unsubscribe to IMAP folders
+- Move emails between folders
+- Copy emails between folders
+- Apply labels
+- Remove labels
+- Empty trash
+- Empty spam
+- Mark entire folder as read
+- Pin favorite folders
+- Reorder locally displayed folders
+- Hide folders from navigation
+- Configure folder synchronization
+
+Automatically detect special-use folders such as:
+
+- Inbox
+- Sent
+- Drafts
+- Trash
+- Junk
+- Archive
+
+Handle Gmail labels differently from conventional IMAP folders to prevent duplicate messages and incorrect unread counts.
+
+For cross-account moves, implement a safe copy-and-verify process before deleting the source message, with explicit user confirmation.
+
+## 11. Email synchronization engine
+
+Build a reliable incremental email synchronization engine.
+
+Support:
+
+- Initial account synchronization
+- Incremental synchronization
+- Manual synchronization
+- Background synchronization
+- Folder-specific synchronization
+- IMAP IDLE where technically feasible
+- IMAP UID and UIDVALIDITY tracking
+- CONDSTORE and QRESYNC where supported
+- Provider-specific delta synchronization
+- Message flag synchronization
+- Remote folder change detection
+- Remote deletion detection
+- Attachment metadata synchronization
+
+Synchronization preferences:
+
+- Last 7 days
+- Last 15 days
+- Last 30 days
+- Last 90 days
+- Last 6 months
+- Last 1 year
+- All emails
+
+Implement:
+
+- Duplicate prevention
+- Connection pooling where appropriate
+- Exponential backoff
+- Retry handling
+- Network interruption recovery
+- Rate-limit handling
+- Battery optimization
+- Cancellation support
+- Per-account synchronization locks
+- Synchronization status indicators
+- Last successful sync timestamp
+
+Respect Android background execution limitations and Doze mode.
+
+Do not promise instant background email delivery for every provider.
+
+## 12. Offline email functionality
+
+The application must support offline-first operation.
+
+Users should be able to:
+
+- Read downloaded emails
+- Search locally cached emails
+- Compose emails
+- Save drafts
+- View downloaded attachments
+- Star emails
+- Mark emails as read or unread
+- Queue emails for sending
+- Queue folder operations
+- Queue archive and delete operations
+
+Maintain a persistent pending-operation queue.
+
+Automatically synchronize pending operations when connectivity returns.
+
+Provide operation statuses:
+
+- Pending
+- Processing
+- Completed
+- Failed
+- Requires authentication
+- Requires user action
+
+Prevent duplicate email transmission during retry scenarios.
+
+If SMTP delivery status is uncertain, inform the user instead of blindly resending the message.
+
+## 13. Outbox and scheduled emails
+
+Create a dedicated Outbox screen.
+
+Support:
+
+- Pending outgoing emails
+- Failed outgoing emails
+- Retry sending
+- Edit unsent email
+- Cancel sending
+- Delete queued email
+- Change sending account
+- View failure reason
+- Scheduled date and time
+- Reschedule email
+- Send immediately
+
+Use persistent background scheduling and network constraints.
+
+Clearly explain that device-based scheduled sending requires the device to be available and connected to the internet. Exact delivery times cannot be guaranteed by WorkManager.
+
+## 14. Advanced email search
+
+Implement fast local search using Room FTS and server-side search where supported.
+
+Search by:
+
+- Sender
+- Recipient
+- Subject
+- Message body
+- Account
+- Folder
+- Date range
+- Attachment name
+- Attachment type
+- Read/unread status
+- Starred status
+- Importance
+
+Support search operators such as:
+
+- from:
+- to:
+- subject:
+- has:attachment
+- is:unread
+- is:starred
+- before:
+- after:
+- filename:
+- account:
+- larger:
+
+Provide recent searches, saved searches, search suggestions and advanced filter combinations.
+
+Clearly distinguish local search results from server search results.
+
+## 15. Attachment management
+
+Create a dedicated attachment manager.
+
+Support:
+
+- PDF
+- Images
+- Word documents
+- Excel spreadsheets
+- PowerPoint presentations
+- ZIP files
+- Text files
+- Audio
+- Video
+- Other file formats
+
+Provide:
+
+- Attachment preview
+- Download
+- Save to device
+- Open with external application
+- Share attachment
+- Forward attachment
+- Download all attachments
+- Attachment search
+- Attachment size information
+- Download progress
+- Cancel download
+- Clear downloaded attachments
+- Wi-Fi-only downloads
+- Configurable automatic download limits
+
+Use Android Storage Access Framework, MediaStore and FileProvider appropriately.
+
+Never execute attachments automatically.
+
+Display warnings for potentially dangerous file types.
+
+## 16. Email rules and filters
+
+Create an advanced email automation module.
+
+Allow users to define rules using conditions such as:
+
+- Sender contains
+- Sender domain matches
+- Recipient matches
+- Subject contains
+- Message body contains
+- Email has attachment
+- Email belongs to account
+- Message size exceeds
+- Email received within date range
+
+Supported actions:
+
+- Move to folder
+- Apply label
+- Mark as read
+- Mark as important
+- Star email
+- Archive email
+- Delete email
+- Silence notification
+- Create local reminder
+- Categorize email
+
+Allow multiple conditions using AND/OR logic.
+
+Provide:
+
+- Rule priority
+- Enable/disable rule
+- Rule preview
+- Test rule
+- Apply to existing emails
+- Rule execution history
+- Stop processing subsequent rules
+
+Local rules execute only when the application synchronizes messages.
+
+Use provider APIs or supported server-side filtering mechanisms for server-executed rules where available.
+
+## 17. Smart email categorization
+
+Automatically organize emails into configurable categories:
+
+- Primary
+- Business
+- Personal
+- Finance
+- Banking
+- Bills
+- Invoices
+- Receipts
+- Orders
+- Travel
+- Work
+- Promotions
+- Social
+- Updates
+- Newsletters
+- Security alerts
+- OTP messages
+
+Use local keyword-based classification initially.
+
+Allow users to manually correct classifications.
+
+Support optional on-device machine learning without requiring paid AI services.
+
+Never upload private email content to external AI services without explicit user consent.
+
+## 18. Business productivity features
+
+Include a professional productivity module designed for freelancers, business owners and office employees.
+
+### Email follow-up tracker
+
+- Mark emails as awaiting response
+- Set follow-up dates
+- View unanswered emails
+- Track pending client responses
+- Follow-up reminders
+- Mark follow-up completed
+- Create follow-up email from original conversation
+
+### Email templates
+
+Allow users to create, edit, delete and categorize reusable templates.
+
+Include default templates for:
+
+- Business introduction
+- Client follow-up
+- Quotation submission
+- Invoice submission
+- Payment reminder
+- Project update
+- Meeting request
+- Leave application
+- Customer support response
+- Renewal reminder
+- Thank-you email
+
+Support template variables such as:
+
+- Customer name
+- Company name
+- Sender name
+- Date
+- Invoice number
+- Project name
+- Amount
+
+### Multiple signatures
+
+Support:
+
+- Personal signature
+- Official signature
+- Company signature
+- HTML signature
+- Text signature
+- Company logo
+- Contact information
+- Website links
+- Social links
+
+Allow separate signatures for new emails, replies and forwards.
+
+### Email-to-task conversion
+
+Allow users to convert emails into tasks with:
+
+- Task title
+- Description
+- Priority
+- Due date
+- Reminder
+- Linked email
+- Completion status
+- Notes
+
+## 19. Contacts management
+
+Create an integrated contact manager.
+
+Support:
+
+- Add contact
+- Edit contact
+- Delete contact
+- Favorite contacts
+- Contact groups
+- Multiple email addresses
+- Company name
+- Designation
+- Phone number
+- Notes
+- Contact search
+- Frequently contacted recipients
+- Recent recipients
+- Duplicate detection
+- Import and export VCF
+- Optional Android contacts integration
+
+Allow users to create distribution groups for frequently used recipients.
+
+Request Android contacts permission only when the user enables contact integration.
+
+## 20. Calendar and reminders
+
+Create a lightweight calendar and reminder module.
+
+Support:
+
+- Email reminders
+- Follow-up reminders
+- Snoozed emails
+- Scheduled emails
+- Meeting invitations
+- Task deadlines
+- Daily agenda
+- Weekly agenda
+- Monthly calendar
+
+Parse standard ICS calendar invitations.
+
+Allow users to accept, decline or tentatively accept meeting invitations where provider support exists.
+
+Optionally integrate Google Calendar, Microsoft Calendar and Android Calendar.
+
+## 21. Notifications
+
+Implement customizable notifications.
+
+Support:
+
+- New email notifications
+- Account-specific notification settings
+- Sender-specific notifications
+- VIP notifications
+- Important email notifications
+- Follow-up reminders
+- Scheduled send status
+- Failed sending alerts
+- Authentication expiration alerts
+- Synchronization errors
+
+Notification quick actions:
+
+- Reply
+- Mark as read
+- Archive
+- Delete
+- Snooze
+
+Additional settings:
+
+- Quiet hours
+- Do Not Disturb compatibility
+- Custom notification sounds
+- Vibration
+- Grouped notifications
+- Hide sensitive email previews
+- Disable promotional notifications
+
+Use Android notification channels.
+
+## 22. Security and privacy architecture
+
+Security must be treated as a core requirement.
+
+Implement:
+
+- OAuth 2.0 authorization code flow with PKCE
+- Secure token refresh
+- Android Keystore-backed credential encryption
+- Encrypted sensitive local storage
+- TLS certificate validation
+- Secure network configuration
+- Biometric application lock
+- PIN-based application lock
+- Automatic application locking
+- Optional screenshot protection
+- Sensitive notification protection
+- Secure attachment handling
+- Credential redaction from logs
+- Token expiration handling
+- Secure account removal
+- Optional S/MIME and OpenPGP support as advanced modules
+
+Never:
+
+- Store email passwords in plaintext
+- Embed OAuth client secrets in the APK
+- Disable SSL certificate verification
+- Log email passwords or access tokens
+- Upload email content without authorization
+- Execute JavaScript from email messages
+- Automatically load suspicious remote content
+- Automatically execute attachments
+
+Render HTML emails in an isolated, hardened environment with JavaScript disabled, restricted file access and sanitized content.
+
+Block remote tracking images by default or according to user preferences.
+
+Display suspicious sender, mismatched reply-to, phishing link and domain impersonation warnings as advisory indicators rather than guaranteed threat detection.
+
+Support SPF, DKIM and DMARC information when trustworthy server-provided authentication results are available.
+
+## 23. User interface and design system
+
+Create a premium, modern, professional interface.
+
+Support:
+
+- Light mode
+- Dark mode
+- AMOLED black mode
+- System theme
+- Dynamic Material colors
+- Custom accent colors
+- Compact inbox layout
+- Comfortable inbox layout
+- Adjustable font size
+- Tablet layouts
+- Landscape layouts
+- Accessibility support
+
+Suggested dark color palette:
+
+- Primary: #2563EB
+- Secondary: #7C3AED
+- Background: #0B1120
+- Surface: #111827
+- Elevated Surface: #1E293B
+- Primary Text: #F8FAFC
+- Secondary Text: #94A3B8
+- Success: #22C55E
+- Warning: #F59E0B
+- Error: #EF4444
+
+Use subtle animations, skeleton loading, meaningful empty states, accessible contrast, clear error messages and responsive layouts.
+
+Avoid excessive gradients, unnecessary animations and cluttered interfaces.
+
+## 24. Application screens
+
+Implement all required screens:
+
+1. Splash screen
+2. Onboarding
+3. Add email account
+4. Email provider selection
+5. OAuth authentication
+6. Manual email configuration
+7. Connection testing
+8. Unified inbox
+9. Account-specific inbox
+10. Email detail
+11. Conversation thread
+12. Compose email
+13. Drafts
+14. Sent emails
+15. Outbox
+16. Scheduled emails
+17. Starred emails
+18. Important emails
+19. Archived emails
+20. Spam
+21. Trash
+22. Snoozed emails
+23. Folder management
+24. Advanced search
+25. Attachment manager
+26. Contacts
+27. Contact groups
+28. Email templates
+29. Signature manager
+30. Email rules
+31. Follow-up tracker
+32. Task manager
+33. Calendar and reminders
+34. Email analytics
+35. Account management
+36. Synchronization settings
+37. Notification settings
+38. Security settings
+39. Storage management
+40. Backup and restore
+41. General settings
+42. Diagnostics and connection logs
+43. Help and support
+44. About application
+
+## 25. Navigation structure
+
+Use a combination of bottom navigation and a navigation drawer.
+
+### Bottom navigation
+
+- Mail
+- Search
+- Tasks
+- Calendar
+- Settings
+
+### Navigation drawer
+
+- Account selector
+- Unified inbox
+- Personal inbox
+- Official inbox
+- Unread
+- Starred
+- Important
+- Snoozed
+- Scheduled
+- Sent
+- Drafts
+- Outbox
+- Archive
+- Spam
+- Trash
+- Custom folders
+- Attachments
+- Contacts
+- Templates
+- Rules
+- Manage accounts
+
+Provide a floating compose button.
+
+Display unread email counts beside applicable folders.
+
+## 26. Local database schema
+
+Design a normalized Room database with appropriate foreign keys, indexes, unique constraints and migration strategies.
+
+Include the following entities:
+
+- email_accounts
+- account_settings
+- account_identities
+- email_folders
+- email_messages
+- message_folder_mappings
+- email_threads
+- email_recipients
+- email_attachments
+- email_labels
+- message_label_mappings
+- email_drafts
+- email_signatures
+- email_templates
+- email_rules
+- email_rule_conditions
+- email_rule_actions
+- contacts
+- contact_email_addresses
+- contact_groups
+- contact_group_members
+- scheduled_emails
+- outgoing_queue
+- pending_operations
+- sync_state
+- sync_logs
+- email_reminders
+- email_tasks
+- follow_up_records
+- blocked_senders
+- vip_senders
+- search_history
+- saved_searches
+- downloaded_files
+- application_settings
+
+Use stable internal IDs and provider-specific remote identifiers.
+
+For IMAP, use account ID, folder ID, UIDVALIDITY and UID to identify remote message instances.
+
+Do not rely solely on the Message-ID header for unique identification.
+
+Store large attachment files separately from database records.
+
+Implement database migrations without destructive data loss.
+
+## 27. Project folder structure
+
+Use a scalable modular architecture:
+
+```text
+ApexMail/
+├── app/
+├── core/
+│   ├── common/
+│   ├── database/
+│   ├── datastore/
+│   ├── security/
+│   ├── network/
+│   ├── email/
+│   ├── sync/
+│   ├── notifications/
+│   ├── designsystem/
+│   └── testing/
+├── providers/
+│   ├── imap/
+│   ├── smtp/
+│   ├── pop3/
+│   ├── gmail/
+│   └── microsoft/
+├── feature/
+│   ├── onboarding/
+│   ├── accounts/
+│   ├── inbox/
+│   ├── message/
+│   ├── compose/
+│   ├── folders/
+│   ├── search/
+│   ├── attachments/
+│   ├── contacts/
+│   ├── templates/
+│   ├── signatures/
+│   ├── rules/
+│   ├── outbox/
+│   ├── scheduled/
+│   ├── followup/
+│   ├── tasks/
+│   ├── calendar/
+│   ├── analytics/
+│   ├── backup/
+│   └── settings/
+├── build-logic/
+├── gradle/
+└── docs/
+```
+
+Each feature module should contain appropriate presentation, domain and data layers.
+
+Use repositories and interfaces to isolate provider-specific implementations.
+
+## 28. Email provider abstraction
+
+Create a common EmailProvider interface supporting operations such as:
+
+- authenticate()
+- refreshAuthentication()
+- testConnection()
+- fetchFolders()
+- fetchMessages()
+- fetchMessageDetails()
+- fetchAttachments()
+- sendMessage()
+- saveDraft()
+- updateMessageFlags()
+- moveMessage()
+- copyMessage()
+- deleteMessage()
+- createFolder()
+- renameFolder()
+- deleteFolder()
+- searchMessages()
+- synchronize()
+
+Implement separate adapters for:
+
+- Generic IMAP/SMTP
+- POP3/SMTP
+- Gmail API
+- Microsoft Graph
+
+Expose a provider capability model so unsupported operations are disabled or hidden from the UI.
+
+POP3 accounts must not display unsupported remote folder management or server-side flag synchronization features.
+
+## 29. Email analytics dashboard
+
+Create a local productivity analytics dashboard.
+
+Display:
+
+- Total emails
+- Unread emails
+- Emails received today
+- Emails sent today
+- Daily email volume
+- Weekly email volume
+- Monthly email volume
+- Emails by account
+- Emails by category
+- Most frequent senders
+- Pending follow-ups
+- Pending replies
+- Attachment storage usage
+- Estimated response time
+- Inbox processing trends
+
+Provide date filters and charts.
+
+Keep analytics local and clearly identify estimated metrics.
+
+## 30. Backup and restore
+
+Provide secure backup and restore functionality.
+
+Support:
+
+- Application settings
+- Account configuration metadata
+- Email templates
+- Signatures
+- Rules
+- Contacts
+- Tasks
+- Reminders
+- Follow-up records
+- Optional cached email export
+
+Provide:
+
+- Manual backup
+- Encrypted backup
+- Password-protected backup
+- Restore preview
+- Selective restore
+- Export to user-selected storage
+- Backup integrity validation
+- Backup format versioning
+
+Never export passwords, OAuth refresh tokens or Android Keystore keys in portable backups.
+
+Require reauthentication after restoring account configurations.
+
+## 31. Storage management
+
+Create a storage dashboard showing:
+
+- Total application storage
+- Database size
+- Cached email size
+- Downloaded attachment size
+- Image cache size
+- Storage usage per account
+
+Allow users to:
+
+- Clear image cache
+- Clear attachment cache
+- Clear old cached emails
+- Clear account cache
+- Set maximum cache size
+- Set automatic cleanup duration
+- Download attachments only on Wi-Fi
+- Preserve selected offline emails
+
+Cache cleanup must never delete remote emails.
+
+## 32. Optional advanced features
+
+Design the architecture to support future modules:
+
+- Home screen unread email widget
+- Quick compose widget
+- Share-to-email integration
+- Default Android email application integration
+- App shortcuts
+- Android notification direct reply
+- Multiple business profiles
+- Shared mailboxes
+- Microsoft 365 delegated mailboxes
+- Email aliases
+- Vacation responder where provider-supported
+- Newsletter unsubscribe using supported headers
+- QR-based account configuration without embedded credentials
+- On-device email summarization
+- On-device smart reply suggestions
+- Email translation
+- Invoice and receipt extraction
+- Automatic bill reminder extraction
+- Email expense categorization
+- Optional desktop or web companion application
+
+Keep advanced features modular and independently configurable.
+
+## 33. Error handling and diagnostics
+
+Implement centralized error handling.
+
+Handle:
+
+- Invalid credentials
+- Expired OAuth tokens
+- Incorrect server configuration
+- DNS resolution failures
+- SSL certificate errors
+- Connection timeouts
+- SMTP rejection
+- Mailbox quota exceeded
+- Attachment size exceeded
+- Provider rate limiting
+- Network interruption
+- Duplicate synchronization
+- Missing remote folders
+- UIDVALIDITY changes
+- Database migration failures
+- Insufficient storage
+
+Provide a diagnostics screen containing:
+
+- Account connection status
+- Last synchronization time
+- Pending operations
+- Failed operations
+- Incoming server test
+- Outgoing server test
+- Sanitized error logs
+- Exportable diagnostic report
+
+Do not include private email content or credentials in diagnostic exports.
+
+## 34. Performance requirements
+
+Optimize the application for large mailboxes.
+
+The application should remain responsive with more than 100,000 cached message records, subject to device capabilities.
+
+Implement:
+
+- LazyColumn
+- Paging 3
+- Indexed database queries
+- Incremental synchronization
+- Lazy email body loading
+- Lazy attachment downloading
+- Memory-efficient MIME parsing
+- Background database operations
+- Image caching
+- Connection reuse
+- Database transactions
+- Network request cancellation
+- Batch operations
+- Configurable cache limits
+
+Measure startup time, scrolling performance, memory consumption, battery usage and synchronization performance.
+
+## 35. Testing requirements
+
+Create comprehensive tests for:
+
+- Account authentication
+- OAuth token refresh
+- Email sending
+- Email receiving
+- MIME parsing
+- HTML email rendering
+- Attachment downloading
+- Draft synchronization
+- Folder management
+- Message movement
+- Gmail label handling
+- Offline operation queue
+- Duplicate prevention
+- Search
+- Email rules
+- Scheduled sending
+- Database migrations
+- Backup and restore
+- Security restrictions
+- UI navigation
+- Accessibility
+
+Use local test mail servers and mock provider APIs for automated testing.
+
+Do not use real production credentials in test fixtures.
+
+## 36. Development phases
+
+### Phase 1 – Foundation
+
+- Project setup
+- Modular architecture
+- Material 3 design system
+- Room database
+- Navigation
+- Secure storage
+- Account management
+
+### Phase 2 – Core email functionality
+
+- IMAP connectivity
+- SMTP connectivity
+- Account configuration
+- Email synchronization
+- Inbox
+- Email reader
+- Compose
+- Reply and forward
+- Attachments
+- Drafts
+- Folder management
+
+### Phase 3 – Provider integration
+
+- Gmail OAuth
+- Gmail API
+- Microsoft OAuth
+- Microsoft Graph
+- Provider capability detection
+- Token refresh
+- Custom domain support
+
+### Phase 4 – Offline and background operations
+
+- Persistent operation queue
+- Background synchronization
+- Notifications
+- Outbox
+- Scheduled sending
+- Retry handling
+- Conflict resolution
+
+### Phase 5 – Productivity
+
+- Templates
+- Signatures
+- Contacts
+- Email rules
+- Smart categories
+- Follow-up tracker
+- Tasks
+- Calendar
+- Analytics
+
+### Phase 6 – Security and optimization
+
+- Biometric lock
+- HTML sanitization
+- Tracking protection
+- Encrypted storage
+- Backup and restore
+- Storage management
+- Performance optimization
+- Security testing
+
+### Phase 7 – Production release
+
+- Integration testing
+- UI testing
+- Accessibility testing
+- Release build
+- R8 optimization
+- Privacy policy
+- Google Play Data Safety documentation
+- OAuth verification requirements
+- Signed APK
+- Android App Bundle
+- Installation and configuration documentation
+
+## 37. Development instructions
+
+Follow these mandatory implementation rules:
+
+1. Do not generate only mock screens or placeholder functionality.
+2. Generate complete, compilable Kotlin source code.
+3. Implement features incrementally in logical development phases.
+4. Do not leave critical functionality as TODO comments.
+5. Use reusable Compose components.
+6. Follow SOLID principles and separation of concerns.
+7. Avoid unnecessary paid third-party services.
+8. Prefer maintained open-source libraries with compatible licenses.
+9. Keep credentials and tokens secure.
+10. Use proper loading, empty, success and error states.
+11. Preserve existing functionality when implementing new features.
+12. Build and test after every development phase.
+13. Document all provider-specific limitations.
+14. Do not fabricate successful email delivery or synchronization.
+15. Include database migrations and recovery mechanisms.
+16. Implement all destructive actions with appropriate confirmation.
+17. Ensure accessibility and responsive layouts.
+18. Provide meaningful logging without exposing sensitive information.
+
+## 38. Expected deliverables
+
+Generate:
+
+- Complete Android Studio project
+- Kotlin source code
+- Jetpack Compose screens
+- Room database schema
+- Email protocol engine
+- Provider adapters
+- Authentication implementation
+- Synchronization engine
+- Background workers
+- Notification system
+- Security implementation
+- Unit and integration tests
+- UI tests
+- Sample email templates
+- Gradle configuration
+- Android manifest
+- R8/ProGuard configuration
+- README.md
+- Architecture documentation
+- Database documentation
+- OAuth setup guide
+- Email provider configuration guide
+- Security documentation
+- Privacy policy draft
+- Build and deployment instructions
+
+Before writing the implementation, produce:
+
+1. Complete system architecture.
+2. Module dependency diagram.
+3. Database entity relationship diagram.
+4. Email synchronization workflow.
+5. Authentication workflow.
+6. Provider capability matrix.
+7. Screen navigation map.
+8. Dependency compatibility matrix.
+9. Development roadmap.
+10. Acceptance criteria for every development phase.
+
+Then begin implementation from Phase 1 and continue systematically until the application is functional, tested and ready for release.
+
+The final application must be a fully functional, secure and professional email management client, not merely a visual demonstration.

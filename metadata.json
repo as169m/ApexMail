@@ -1,0 +1,6 @@
+{
+  "name": "Apex Mail",
+  "description": "Unified personal and business native Android email client with multi-account IMAP/SMTP/POP3, Gmail & Microsoft Graph adapters, offline-first Room storage, encryption, and productivity tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

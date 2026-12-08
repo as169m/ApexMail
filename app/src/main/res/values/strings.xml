@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Apex Mail</string>
+    <string name="app_tagline">Unified Personal &amp; Business Email</string>
+    <string name="cd_open_drawer">Open navigation drawer</string>
+    <string name="cd_compose_email">Compose new email</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_search">Search emails</string>
+    <string name="cd_sync_now">Synchronize accounts</string>
+    <string name="cd_account_switcher">Switch email account</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_send_email">Send email</string>
+    <string name="cd_attach_file">Attach file</string>
+    <string name="cd_star_email">Toggle star</string>
+    <string name="cd_archive_email">Archive email</string>
+    <string name="cd_delete_email">Delete email</string>
+    <string name="cd_reply">Reply</string>
+    <string name="cd_reply_all">Reply all</string>
+    <string name="cd_forward">Forward</string>
+    <string name="cd_onboarding_hero">Apex Mail security and unified inbox illustration</string>
+    <string name="proton_notice">Proton Mail does not support direct third-party mobile IMAP/SMTP access due to end-to-end encryption architecture (Proton Mail Bridge is desktop-only). Use the official Proton Mail app or configure an IMAP/SMTP-enabled provider.</string>
+    <string name="scheduled_send_caveat">Device-based scheduled sending uses Android WorkManager and requires your device to be powered on and connected to the internet. Exact second-level delivery times cannot be guaranteed by Android background constraints.</string>
+</resources>
